@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-background);
+  --color-foreground: var(--bg-foreground);
+  --color-sequence: var(--bg-sequence);
+}
+
+@layer base {
+  :root {
+    --bg-background: #000000;
+    --bg-foreground: #ffffff;
+    --bg-sequence: #000000;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--bg-background)] text-[var(--bg-foreground)] antialiased overflow-x-hidden;
+  }
+}
+
+/* Lenis Recommended */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hide Scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
